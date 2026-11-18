@@ -19,7 +19,8 @@ SRC_INIT_SCENE_FILES = init_lights.c init_obj.c
 SRC_INIT_ENGINE_FILES = init_mlx.c init_scene.c
 SRC_INIT_FILES = init_engine.c
 
-SRC_MATH_SHAPE_FILES = is_in_shape.c get_surface_normal.c
+SRC_MATH_SHAPE_FILES = get_surface_normal.c
+SRC_MATH_IS_IN_SHAPE_FILES = is_in_cylinder.c is_in_plane.c is_in_sphere.c
 SRC_MATH_BASIC_FILES = 2nd_degree.c max_min.c change_interval.c
 SRC_MATH_VEC_FILES = basic_vector_math.c build_vec.c dot.c normalize.c projection.c vec_product.c
 
@@ -40,7 +41,8 @@ SRC = $(addprefix src/, \
 		$(addprefix math/, \
 			$(addprefix vector/, $(SRC_MATH_VEC_FILES)) \
 			$(addprefix basic_maths/, $(SRC_MATH_BASIC_FILES)) \
-			$(addprefix shape/, $(SRC_MATH_SHAPE_FILES))) \
+			$(addprefix shape/, $(SRC_MATH_SHAPE_FILES) \
+				$(addprefix is_in_shape/, $(SRC_MATH_IS_IN_SHAPE_FILES)))) \
 		$(addprefix mlx/, $(SRC_MLX_FILES)) \
 		$(addprefix parsing/, $(SRC_PARSING_FILES)) \
 		$(addprefix render/, $(SRC_RENDER_FILES) \

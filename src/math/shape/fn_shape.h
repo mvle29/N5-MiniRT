@@ -16,6 +16,14 @@
 #include "type_vec.h"
 #include "type_shape.h"
 
+struct	s_cy_utils
+{
+	double	rprime_height;
+	double	r_parallel_to_cy_coeff;
+	t_vec3	rprime_r;
+	t_vec3	r_horizontal_to_cy;
+};
+
 int	is_in_shape(t_ray3 *ray, void *shape, t_vec3 shape_origin, double *soluces);
 
 int	is_in_plane(t_ray3 *ray, t_shape *plane, t_vec3 shape_origin, double *soluces);

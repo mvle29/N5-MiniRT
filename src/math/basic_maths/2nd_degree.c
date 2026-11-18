@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include <math.h>
+#include "cste_miniRT.h"
 
 int	get_2nd_degree_soluce(double a, double b, double c, double *soluce)
 {
@@ -19,7 +20,7 @@ int	get_2nd_degree_soluce(double a, double b, double c, double *soluce)
 	delta = b * b - 4 * a * c;
 	if (delta < 0)
 		return (0);
-	else if (delta == 0.0)
+	else if (delta < EPSILON)
 	{
 		soluce[0] = -b / (2 * a);
 		return (1);

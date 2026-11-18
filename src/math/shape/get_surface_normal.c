@@ -13,16 +13,13 @@
 #include "fn_math.h"
 
 // A corriger : get_..._normal ne doit pas recevoir t_shape *shape mais u_shape direct (bc d info inutiles)
-// aussi transmettre peut etre uniquement des pointeurs pour optimisation.
+// aussi transmettre peut etre uniquement des pointeurs pour o_ptimisation.
 // idem pour is_in_shape.
 
 t_vec3	get_sphere_normal(t_vec3 point, t_shape *shape, t_vec3 shape_origin)
 {
-	t_vec3	res;
-
 	(void)shape;
-	res = normalize(sub_vec(point, shape_origin));
-	return (res);
+	return (normalize(sub_vec(point, shape_origin)));
 }
 
 t_vec3	get_plane_normal(t_vec3 point, t_shape *shape, t_vec3 shape_origin)
@@ -34,23 +31,23 @@ t_vec3	get_plane_normal(t_vec3 point, t_shape *shape, t_vec3 shape_origin)
 
 t_vec3	get_cylinder_normal(t_vec3 point, t_shape *shape, t_vec3 shape_origin)
 {
-	t_vec3	op;
-	t_vec3	op_prime;
-	t_vec3	p_primep;
-	double	op_prime_height;
+	t_vec3	o_p;
+	t_vec3	o_pprime;
+	t_vec3	pprime_p;
+	double	o_pprime_height;
 
-	op = sub_vec(point, shape_origin);
-	op_prime_height = dot(op, shape->data.cylinder.leader_vec);
-	if (op_prime_height >= shape->data.cylinder.height / 2.0)
+	o_p = sub_vec(point, shape_origin);
+	o_pprime_height = dot(o_p, shape->data.cylinder.leader_vec);
+	if (o_pprime_height >= shape->data.cylinder.height / 2.0)
 		return (shape->data.cylinder.leader_vec);
-	if (-op_prime_height >= shape->data.cylinder.height / 2.0)
+	if (-o_pprime_height >= shape->data.cylinder.height / 2.0)
 		return (mult_by_k_vec(shape->data.cylinder.leader_vec, -1));
-	op_prime = mult_by_k_vec(shape->data.cylinder.leader_vec, op_prime_height);
-	p_primemp = sub_vec(op, op_prime);
-	return (normalize(p_primep));
+	o_pprime = mult_by_k_vec(shape->data.cylinder.leader_vec, o_pprime_height);
+	pprime_p = sub_vec(o_p, o_pprime);
+	return (normalize(pprime_p));
 }
 /*
-op = vec qui va de shape origin à point
-op_prime correspond au vecteur qui part de shape origin et arrive sur le point p reporte sur la droite directrice du cylindre.
-->composantes leader vec presentes dans op
+o_p = vec qui va de shape origin à point
+o_pprime correspond au vecteur qui part de shape origin et arrive sur le point p reporte sur la droite directrice du cylindre.
+->composantes leader vec presentes dans o_p
 */

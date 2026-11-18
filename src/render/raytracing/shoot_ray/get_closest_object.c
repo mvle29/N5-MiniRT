@@ -22,7 +22,7 @@ double	get_valid_solution(double *soluces, int nb_soluces)
 
 	res = -1;
 	i = 0;
-	if (nb_soluces > 2 && soluces[1] > 0.0)
+	if (nb_soluces > 2 && soluces[1] > EPSILON)
 	{
 		if (soluces[0] < 0.0)
 			res = EPSILON;
@@ -33,7 +33,7 @@ double	get_valid_solution(double *soluces, int nb_soluces)
 	{
 		while (i < nb_soluces)
 		{
-			if (soluces[i] > 0.0 && (res < 0 || min(soluces[i], res) == soluces[i]))
+			if (soluces[i] > EPSILON && (res < EPSILON || min(soluces[i], res) == soluces[i]))
 				res = soluces[i];
 			i++;
 		}
