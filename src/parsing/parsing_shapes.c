@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_shapes.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: grivault <grivault@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 20:02:45 by grivault          #+#    #+#             */
-/*   Updated: 2026/11/12 19:23:14 by grivault         ###   ########.fr       */
+/*   Updated: 2026/11/20 16:00:21 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,8 @@ int	parse_plane(t_scene *scene, char **tokens)
 		return (puterror(ERR_NORM_VEC), free(obj), 0);
 	obj->shape.type = PLANE;
 	obj->shape.data.plane.normal = normalize(normal);
-	//obj->shape.is_in_shape = is_in_plane; uncomment when function added
-	//obj->shape.get_surface_normal = get_plane_normal;
+	obj->shape.is_in_shape = is_in_plane; //uncomment when function added
+	obj->shape.get_surface_normal = get_plane_normal;
 	ft_lstadd_back(scene->obj_lst, ft_lstnew(obj));
 	return (1);
 }
@@ -88,7 +88,7 @@ int	parse_cylinder(t_scene *scene, char **tokens)
 	obj->shape.data.cylinder.leader_vec = normalize(axis);
 	obj->shape.data.cylinder.diameter = diameter;
 	obj->shape.data.cylinder.height = height;
-	//obj->shape.is_in_shape = is_in_cylinder; uncomment when funtion added
-	//obj->shape.get_surface_normal = get_cylinder_normal;
+	obj->shape.is_in_shape = is_in_cylinder; //uncomment when funtion added
+	obj->shape.get_surface_normal = get_cylinder_normal;
 	return (ft_lstadd_back(scene->obj_lst, ft_lstnew(obj)), 1);
 }
