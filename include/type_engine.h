@@ -17,18 +17,28 @@
 #include "type_mlx.h"
 #include "type_vec.h"
 
-typedef struct s_params
+enum e_mode
 {
-	t_vec3	fwd;
-}	t_params;
+	OBJ_M,
+	CAM_M,
+	LIGHT_M
+};
 
-typedef struct s_engine
+typedef struct	s_selection
+{
+	enum e_mode	mode;
+	void	*selection;
+	void	(*display_options)(void *selection, int mode);
+	//int		(*ask_for_selection_options)(void *selection, int mode);
+}	t_selection;
+
+typedef struct	s_engine
 {
 	t_scene		scene;
 	t_mlx_img	cur;
 	t_mlx_img	next;
 	t_mlx		mlx;
-	t_params	params;
+	t_selection	selection;
 }	t_engine;
 
 #endif
