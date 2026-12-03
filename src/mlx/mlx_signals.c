@@ -21,24 +21,7 @@ int	key_hook(int keycode, void *data)
 	engine = (t_engine*)data;
 	if (keycode == XK_Escape)
 		exit_program(engine);
-	engine->selection.type_hooks_vt[engine->selection.mode];
-	/*
-	if (keycode == XK_c || keycode == XK_o || keycode == XK_l || keycode == XK_entry)
-		upd_mode(keycode);
-	else if (keycode == XK_tab)
-		iterate_list();
-	if (keycode == XK_z || keycode == XK_w)
-		move_fwd(data);
-	if (keycode == XK_a || keycode == XK_q)
-		move_left(data);
-	if (keycode == XK_d)
-		move_right(data);
-	if (keycode == XK_s)
-		move_back(data);
-	if (keycode == XK_space)
-		move_up(data);
-	if (keycode == XK_Shift_L)
-		move_down(data);*/
+	//engine->selection.type_hooks_vt[engine->selection.mode];
 	return (0);
 }
 
