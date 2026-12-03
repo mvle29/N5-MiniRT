@@ -12,6 +12,7 @@
 
 #ifndef TYPE_SHAPE_H
 #define TYPE_SHAPE_H
+#include "cste_enum.h"
 
 typedef struct s_sphere
 {
@@ -36,14 +37,6 @@ typedef struct s_cylinder
 	double	diameter;
 	double	height;
 }	t_cylinder;
-
-enum e_type // enum a surpprimer si non utilisee dans parsing
-{
-	SPHERE,
-	PLANE,
-	CYLINDER,
-	TRIANGLE,
-};
 
 typedef union
 {

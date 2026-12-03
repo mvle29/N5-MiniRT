@@ -21,6 +21,7 @@ int	key_hook(int keycode, void *data)
 	engine = (t_engine*)data;
 	if (keycode == XK_Escape)
 		exit_program(engine);
+	engine->selection.type_hooks_vt[engine->selection.mode];
 	/*
 	if (keycode == XK_c || keycode == XK_o || keycode == XK_l || keycode == XK_entry)
 		upd_mode(keycode);
