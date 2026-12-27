@@ -6,15 +6,14 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:44:43 by marvin            #+#    #+#             */
-/*   Updated: 2026/11/30 15:44:43 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/25 20:24:05 by grivault         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef TYPE_SELECTION_H
 # define TYPE_SELECTION_H
 
-#include "cste_enum.h"
-#include "type_engine.h"
+# include "cste_enum.h"
 
 /*enum e_request
 {
@@ -47,7 +46,7 @@
 
 typedef struct s_engine	t_engine;
 typedef struct s_selection	t_selection;
-typedef int	(*t_fn_type_hook)(int keycode, t_engine *engine, t_selection *selection);
+typedef int	(*t_fn_type_hook)(int keycode, t_engine *engine);
 
 typedef struct	s_selection
 {

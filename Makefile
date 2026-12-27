@@ -22,9 +22,9 @@ SRC_INIT_FILES = init_engine.c
 SRC_MATH_SHAPE_FILES = get_surface_normal.c
 SRC_MATH_IS_IN_SHAPE_FILES = is_in_cylinder.c is_in_plane.c is_in_sphere.c
 SRC_MATH_BASIC_FILES = 2nd_degree.c max_min.c change_interval.c
-SRC_MATH_VEC_FILES = basic_vector_math.c build_vec.c dot.c normalize.c projection.c vec_product.c
+SRC_MATH_VEC_FILES = basic_vector_math.c build_vec.c dot.c normalize.c projection.c vec_product.c rotate_vec.c
 
-SRC_MLX_FILES = mlx_render_utils.c mlx_render.c mlx_signals.c
+SRC_MLX_FILES = mlx_render_utils.c mlx_render.c mlx_signals.c mlx_transforms.c
 
 SRC_PARSING_FILES = parse_file.c parsing_elements.c parsing_shapes.c parsing_utils.c
 
