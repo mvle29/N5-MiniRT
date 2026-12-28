@@ -84,12 +84,33 @@ int	cylinder_limit_height(struct s_cy_utils *cy, t_cylinder *cylinder, int nb_so
 /*static int	is_in_cap()
 {
 
+}*/
+
+static int  hit_cap(struct s_cy_utils *cy, double radius, double cap_h, double *t)
+{
+	t_vec3  radial;
+
+	*t = (cap_h - cy->rprime_height) / cy->r_parallel_to_cy_coeff;
+	radial = add_vec(cy->rprime_r, mult_by_k_vec(cy->r_horizontal_to_cy, *t));
+	return (dot(radial, radial) <= radius * radius);
 }
 
-int	cylinder_get_cap_solutions(struct s_cy_utils *cy, t_cylinder *cylinder, int nb_soluces, double *soluces)
+int cylinder_get_cap_solutions(struct s_cy_utils *cy, t_cylinder *data,
+		int nb_soluces, double *soluces)
 {
+	double  radius;
+	double  half_h;
 
-}*/
+	if (fabs(cy->r_parallel_to_cy_coeff) < EPSILON)
+		return (nb_soluces);
+	radius = data->diameter / 2.0;
+	half_h = data->height / 2.0;
+	if (nb_soluces < 2)
+		nb_soluces += hit_cap(cy, radius, half_h, &soluces[nb_soluces]);
+	if (nb_soluces < 2)
+		nb_soluces += hit_cap(cy, radius, -half_h, &soluces[nb_soluces]);
+	return (nb_soluces);
+}
 
 int	is_in_cylinder(t_ray3 *ray, t_shape *cylinder, t_vec3 shape_origin, double *soluces)
 {
@@ -107,6 +128,6 @@ int	is_in_cylinder(t_ray3 *ray, t_shape *cylinder, t_vec3 shape_origin, double *
 
 	nb_soluces = cylinder_get_side_solutions(&cy, cylinder->data.cylinder.diameter / 2.0, soluces);
 	nb_soluces = cylinder_limit_height(&cy, &(cylinder->data.cylinder), nb_soluces, soluces);
-	//nb_soluces = cylinder_get_cap_solutions(&cy, cylinder->data.cylinder, nb_soluces, soluces);
+	nb_soluces = cylinder_get_cap_solutions(&cy, &(cylinder->data.cylinder), nb_soluces, soluces);
 	return (nb_soluces);
 }

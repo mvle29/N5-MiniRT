@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "fn_math.h"
+#include "cste_miniRT.h"
 
 // A corriger : get_..._normal ne doit pas recevoir t_shape *shape mais u_shape direct (bc d info inutiles)
 // aussi transmettre peut etre uniquement des pointeurs pour o_ptimisation.
@@ -38,9 +39,9 @@ t_vec3	get_cylinder_normal(t_vec3 point, t_shape *shape, t_vec3 shape_origin)
 
 	o_p = sub_vec(point, shape_origin);
 	o_pprime_height = dot(o_p, shape->data.cylinder.leader_vec);
-	if (o_pprime_height >= shape->data.cylinder.height / 2.0)
+	if (o_pprime_height + EPSILON >= shape->data.cylinder.height / 2.0)
 		return (shape->data.cylinder.leader_vec);
-	if (-o_pprime_height >= shape->data.cylinder.height / 2.0)
+	if (-o_pprime_height + EPSILON >= shape->data.cylinder.height / 2.0)
 		return (mult_by_k_vec(shape->data.cylinder.leader_vec, -1));
 	o_pprime = mult_by_k_vec(shape->data.cylinder.leader_vec, o_pprime_height);
 	pprime_p = sub_vec(o_p, o_pprime);
