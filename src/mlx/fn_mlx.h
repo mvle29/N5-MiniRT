@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 18:05:02 by marvin            #+#    #+#             */
-/*   Updated: 2026/12/25 21:02:21 by grivault         ###   ########.fr       */
+/*   Updated: 2026/12/31 16:34:51 by grivault         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,6 @@ void	mlx_signals(t_engine *data);
 int		translate_selected(t_engine *eng, int key);
 int		rotate_selected(t_engine *eng, int key);
 int		resize_selected(t_engine *eng, int key);
+void	print_state(t_engine *eng, char *prefix);
 
 #endif
