@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/10 18:04:29 by marvin            #+#    #+#             */
-/*   Updated: 2026/10/10 18:04:29 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/25 20:50:36 by grivault         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ int	mlx_render(void *data)
 	int			pixel;
 
 	engine = (t_engine*)data;
+	if (!engine->needs_render)
+		return (0);
 	screen_max.y = engine->mlx.win_h;
 	screen_max.x = engine->mlx.win_w;
 	screen_coord.y = 0;
@@ -36,5 +38,6 @@ int	mlx_render(void *data)
 		screen_coord.y++;
 	}
 	swap_images(engine);
+	engine->needs_render = 0;
 	return (1);
 }
