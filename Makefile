@@ -84,6 +84,6 @@ $(ARC_MINILIBX) :
 $(ARC_LIBFT) :
 	make -C libs/libft/
 
-.PHONY = all re clean fclean clean_everything fclean_everything
+.PHONY: all re clean fclean clean_everything fclean_everything
 
 -include $(DEPENDENCIES)
